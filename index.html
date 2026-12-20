@@ -4,9 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LeeTech</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <p role="note">Demonstration website: metrics, testimonials, brand logos and pricing are illustrative and not verified commercial claims.</p>
 
     <header class="navbar" id="navBar">
 
@@ -22,8 +25,8 @@
         </nav>
 
         <div class="nav-actions">
-            <button id="modeToggle">🌙</button>
-            <button class="menu-btn" id="menuBtn">☰</button>
+            <button id="modeToggle" aria-label="Toggle dark mode" type="button">🌙</button>
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-controls="navMenu" type="button">☰</button>
             <a href="#cta" class="btn nav-cta">Get Started</a>
         </div>
 
@@ -81,17 +84,17 @@
         <div class="logo-slider">
         <div class="logo-track">
 
-            <img src="/google.png" alt="Google">
-            <img src="/microsoft.png" alt="Microsoft">
-            <img src="/amazon.png" alt="Amazon">
-            <img src="/shopify.png" alt="Shopify">
-            <img src="/stripe.png" alt="Stripe">
+            <img src="./google.png" alt="Google">
+            <img src="./microsoft.png" alt="Microsoft">
+            <img src="./amazon.png" alt="Amazon">
+            <img src="./shopify.png" alt="Shopify">
+            <img src="./stripe.png" alt="Stripe">
             
-            <img src="/google.png" alt="Google">
-            <img src="/microsoft.png" alt="Microsoft">
-            <img src="/amazon.png" alt="Amazon">
-            <img src="/shopify.png" alt="Shopify">
-            <img src="/stripe.png" alt="Stripe">
+            <img src="./google.png" alt="Google">
+            <img src="./microsoft.png" alt="Microsoft">
+            <img src="./amazon.png" alt="Amazon">
+            <img src="./shopify.png" alt="Shopify">
+            <img src="./stripe.png" alt="Stripe">
 
         </div>
 
@@ -145,7 +148,7 @@
 
             <h2>Built For Modern Startups That Want Faster Growth</h2>
 
-            <p class="why-text">NovaTech combines automation, scalable systems,and modern product engineering to help businesses move faster with less friction.
+            <p class="why-text">LeeTech combines automation, scalable systems,and modern product engineering to help businesses move faster with less friction.
 
             </p>
 
@@ -266,7 +269,7 @@
 
                 <div class="client">
 
-                    <img src="/leonce.png" alt="Client">
+                    <img src="./leonce.png" alt="Client">
 
                     <div>
                         <h4>Leonce Amani</h4>
@@ -288,7 +291,7 @@
 
                 <div class="client">
 
-                    <img src="/client3.jpg" alt="Client">
+                    <img src="./client3.jpg" alt="Client">
 
                     <div>
                         <h4>Odo Deus</h4>
@@ -310,7 +313,7 @@
 
                 <div class="client">
 
-                    <img src="/client2.jpg" alt="Client">
+                    <img src="./client2.jpg" alt="Client">
 
                     <div>
                         <h4>Robert Kajuna</h4>
@@ -456,7 +459,7 @@
         </div>
     </section>
 
-    <footer class="footer">
+    <footer class="footer" id="contact">
 
         <div class="footer-grid">
 
@@ -512,18 +515,10 @@
                 <h3>Newsletter</h3>
 
                 <p>
-                    Subscribe for product updates and startup insights.
+                    Product updates and startup insights.
                 </p>
 
-                <form class="newsletter-form">
-
-                    <input type="email" placeholder="Enter email">
-
-                    <button type="submit">
-                        Join
-                    </button>
-
-                </form>
+                <p>Newsletter subscriptions are not configured.</p>
 
             </div>
 
