@@ -1,7 +1,9 @@
 const toogleBtn = document.getElementById("modeToggle");
 const body = document.body;
 
-if(localStorage.getItem("theme") === "dark"){
+const readTheme = () => { try { return localStorage.getItem("theme"); } catch { return null; } };
+const saveTheme = value => { try { localStorage.setItem("theme", value); } catch {} };
+if(readTheme() === "dark"){
     body.classList.add("dark");
     toogleBtn.textContent = "☀️";
 }
@@ -11,10 +13,10 @@ toogleBtn.addEventListener("click",()=>{
     body.classList.toggle("dark");
 
     if(body.classList.contains("dark")){
-        localStorage.setItem("theme","dark");
+        saveTheme("dark");
         toogleBtn.textContent = "☀️";
     } else{
-        localStorage.setItem("theme","light");
+        saveTheme("light");
         toogleBtn.textContent = "🌙";
     }
 });
@@ -24,9 +26,12 @@ const navMenu = document.getElementById("navMenu");
 const navBar = document.getElementById("navBar");
 
 menuBtn.addEventListener("click",()=>{
-    navMenu.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(navMenu.classList.toggle("open")));
 });
 
+menuBtn.setAttribute("aria-expanded", "false");
+navMenu.addEventListener("click", event => { if (event.target.closest("a")) { navMenu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); } });
+document.addEventListener("keydown", event => { if (event.key === "Escape" && navMenu.classList.contains("open")) { navMenu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); menuBtn.focus(); } });
 window.addEventListener("scroll",()=>{
     if(window.scrollY > 20){
         navBar.classList.add("scrolled");
